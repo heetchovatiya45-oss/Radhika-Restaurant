@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | Radhika Restaurant</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <h2>RADHIKA.</h2>
+                <span class="badge-role">Admin</span>
+            </div>
+            
+            <div class="sidebar-menu">
+                <p class="menu-label">Main Menu</p>
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-item active"><i class="ph ph-squares-four"></i> Dashboard</a>
+                    <a href="#" class="nav-item"><i class="ph ph-calendar-check"></i> Reservations</a>
+                    <a href="#" class="nav-item"><i class="ph ph-fork-knife"></i> Menu Management</a>
+                    <a href="#" class="nav-item"><i class="ph ph-users"></i> Customers</a>
+                </nav>
+
+                <p class="menu-label" style="margin-top: 2rem;">System</p>
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-item"><i class="ph ph-chart-bar"></i> Analytics</a>
+                    <a href="#" class="nav-item"><i class="ph ph-gear"></i> Settings</a>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <a href="index2.html" class="nav-item logout-btn"><i class="ph ph-sign-out"></i> Logout</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="search-bar">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" placeholder="Search reservations, items, or customers...">
+                </div>
+                <div class="admin-profile">
+                    <button class="icon-btn notification-btn">
+                        <i class="ph ph-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="profile-dropdown">
+                        <img src="dish1.png" alt="Admin Avatar" class="avatar">
+                        <div class="profile-info">
+                            <h4>Admin User</h4>
+                            <span>Super Admin</span>
+                        </div>
+                        <i class="ph ph-caret-down"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Dashboard Overview</h1>
+                        <p class="page-subtitle">Welcome back, here's what's happening today.</p>
+                    </div>
+                    <button class="btn-primary-sm"><i class="ph ph-plus"></i> New Reservation</button>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(207, 170, 96, 0.1); color: var(--accent-gold);">
+                            <i class="ph ph-calendar-plus"></i>
+                        </div>
+                        <div class="stat-info">
+                            <p>Total Reservations</p>
+                            <h3>142</h3>
+                        </div>
+                        <div class="stat-trend positive">
+                            <i class="ph ph-trend-up"></i> +12% from last week
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(46, 204, 113, 0.1); color: #2ecc71;">
+                            <i class="ph ph-currency-inr"></i>
+                        </div>
+                        <div class="stat-info">
+                            <p>Today's Revenue</p>
+                            <h3>₹45,200</h3>
+                        </div>
+                        <div class="stat-trend positive">
+                            <i class="ph ph-trend-up"></i> +5.4% from yesterday
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(231, 76, 60, 0.1); color: #e74c3c;">
+                            <i class="ph ph-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <p>Pending Requests</p>
+                            <h3>18</h3>
+                        </div>
+                        <div class="stat-trend negative">
+                            <i class="ph ph-warning-circle"></i> Requires attention
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(52, 152, 219, 0.1); color: #3498db;">
+                            <i class="ph ph-bowl-food"></i>
+                        </div>
+                        <div class="stat-info">
+                            <p>Active Menu Items</p>
+                            <h3>30</h3>
+                        </div>
+                        <div class="stat-trend neutral">
+                            <i class="ph ph-minus"></i> No changes
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-reservations">
+                    <div class="section-header">
+                        <h2>Recent Reservations</h2>
+                        <a href="#" class="view-all-link">View All <i class="ph ph-arrow-right"></i></a>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Res ID</th>
+                                    <th>Guest Name</th>
+                                    <th>Date & Time</th>
+                                    <th>Guests</th>
+                                    <th>Contact</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#RES-1042</td>
+                                    <td>
+                                        <div class="guest-name">Aarti Sharma</div>
+                                    </td>
+                                    <td>Today, 19:30</td>
+                                    <td>4 Pax</td>
+                                    <td>+91 98765 43210</td>
+                                    <td><span class="status-badge confirmed">Confirmed</span></td>
+                                    <td><button class="action-btn"><i class="ph ph-dots-three"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td>#RES-1043</td>
+                                    <td>
+                                        <div class="guest-name">Rahul Desai</div>
+                                    </td>
+                                    <td>Today, 20:00</td>
+                                    <td>2 Pax</td>
+                                    <td>+91 91234 56789</td>
+                                    <td><span class="status-badge pending">Pending</span></td>
+                                    <td><button class="action-btn"><i class="ph ph-dots-three"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td>#RES-1044</td>
+                                    <td>
+                                        <div class="guest-name">Priya Patel</div>
+                                    </td>
+                                    <td>Tomorrow, 13:00</td>
+                                    <td>6 Pax</td>
+                                    <td>+91 99887 76655</td>
+                                    <td><span class="status-badge confirmed">Confirmed</span></td>
+                                    <td><button class="action-btn"><i class="ph ph-dots-three"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td>#RES-1045</td>
+                                    <td>
+                                        <div class="guest-name">Ankit Mehta</div>
+                                    </td>
+                                    <td>Tomorrow, 21:00</td>
+                                    <td>3 Pax</td>
+                                    <td>+91 98712 34567</td>
+                                    <td><span class="status-badge cancelled">Cancelled</span></td>
+                                    <td><button class="action-btn"><i class="ph ph-dots-three"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td>#RES-1046</td>
+                                    <td>
+                                        <div class="guest-name">Sanjay Joshi</div>
+                                    </td>
+                                    <td>26 Apr, 20:30</td>
+                                    <td>8 Pax</td>
+                                    <td>+91 99001 10099</td>
+                                    <td><span class="status-badge pending">Pending</span></td>
+                                    <td><button class="action-btn"><i class="ph ph-dots-three"></i></button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

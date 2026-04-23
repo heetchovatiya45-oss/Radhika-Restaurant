@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radhika Restaurant | Premium Fine Dining</title>
+    <meta name="description" content="Experience the art of pure veg fine dining at Radhika Restaurant.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Inter:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="loading">
+    <!-- Cinematic Noise Overlay -->
+    <div class="noise"></div>
+
+    <!-- Custom Cursor (Crosshair + Glow Ring) -->
+    <div class="cursor"><span class="cursor-dot"></span></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Preloader -->
+    <div class="loader">
+        <div class="loader-panels">
+            <div class="panel panel-left"></div>
+            <div class="panel panel-right"></div>
+        </div>
+        <div class="loader-content">
+            <div class="elegant-loader-icon">
+                <svg viewBox="0 0 100 100" class="cloche-svg">
+                    <!-- Steam (hidden initially, drawn later) -->
+                    <path class="steam steam-1" d="M 40 50 Q 30 35 40 20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <path class="steam steam-2" d="M 60 55 Q 70 40 60 25" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <path class="steam steam-3" d="M 50 45 Q 45 30 55 15" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    
+                    <!-- Cloche Dome -->
+                    <path class="cloche-dome" d="M 20 70 C 20 25, 80 25, 80 70 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                    <!-- Handle -->
+                    <circle class="cloche-handle" cx="50" cy="25" r="5" fill="none" stroke="currentColor" stroke-width="3"/>
+                    <!-- Base/Plate -->
+                    <path class="cloche-base" d="M 10 70 L 90 70" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <div class="loader-text-wrapper">
+                <div class="loader-text">RADHIKA RESTAURANT</div>
+                <div class="loader-counter">000</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <header id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo magnetic" data-strength="20">RADHIKA RESTAURANT</a>
+
+            <div class="hamburger magnetic" id="hamburger" data-strength="20">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <nav class="nav-links" id="nav-links">
+                <a href="#home" class="magnetic" data-strength="15">Home</a>
+                <a href="#about" class="magnetic" data-strength="15">About</a>
+                <a href="#menu" class="magnetic" data-strength="15">Menu</a>
+                <a href="#reservations" class="btn-primary magnetic" data-strength="20">Reserve</a>
+                <a href="#" class="check-status-btn magnetic" style="margin-left: 2rem; color: var(--text-primary); font-weight: 500; text-decoration: none; letter-spacing: 2px; text-transform: uppercase;" data-strength="15" id="status-trigger">Check Status</a>
+                <a href="#" class="login-btn magnetic"
+                    style="margin-left: 2rem; color: var(--accent-gold); font-weight: 500; text-decoration: none; letter-spacing: 2px; text-transform: uppercase;"
+                    data-strength="15" id="login-trigger">Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <div data-scroll-container>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-bg-wrapper" data-speed="0.5">
+                <div class="hero-bg"></div>
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-badge">
+                <svg viewBox="0 0 100 100" width="120" height="120">
+                    <defs>
+                        <path id="circle" d="
+                            M 50, 50
+                            m -37, 0
+                            a 37,37 0 1,1 74,0
+                            a 37,37 0 1,1 -74,0" />
+                    </defs>
+                    <text font-size="12">
+                        <textPath href="#circle">
+                            100% PURE VEG • FINE DINING •
+                        </textPath>
+                    </text>
+                </svg>
+                <div class="badge-center"></div>
+            </div>
+
+            <div class="hero-content">
+                <div class="title-wrapper">
+                    <h1 class="split-text">The Real Taste</h1>
+                </div>
+                <div class="title-wrapper italic-title">
+                    <h1 class="split-text accent-gold">Of Kathiyavad</h1>
+                </div>
+                <p class="hero-subtitle">Elevating the essence of gastronomy.</p>
+                <div class="hero-btns">
+                    <a href="#menu" class="btn-primary magnetic" data-strength="30">Explore Menu</a>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <span>Scroll</span>
+                <div class="line"></div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about section-padding">
+            <div class="container layout-grid">
+                <div class="about-text">
+                    <h2 class="section-title split-text">The Art of <br><span class="accent-gold">Gastronomy</span></h2>
+                    <p class="fade-text">At Radhika Restaurant, we believe that dining is more than just a meal—it is an
+                        intricate journey of the senses. Our executive chefs curate pure vegetarian seasonal menus using
+                        only the finest locally sourced ingredients, transforming them into edible masterpieces.</p>
+                    <a href="#menu" class="link-arrow magnetic" data-strength="10">Discover our philosophy <span
+                            class="arrow-icon">&#8594;</span></a>
+                </div>
+                <div class="about-image-container">
+                    <div class="about-image parallax-img">
+                        <img src="dish1.png" alt="Gourmet Dish">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu" class="menu section-padding">
+            <div class="container">
+                <div class="text-center">
+                    <h2 class="section-title split-text">Signature <span class="accent-gold">Dishes</span></h2>
+                    <p class="section-subtitle fade-text">A glimpse into our curated tasting menu.</p>
+                </div>
+
+                <div class="menu-filters fade-up">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="starters">Starters</button>
+                    <button class="filter-btn" data-filter="main">Main Course</button>
+                    <button class="filter-btn" data-filter="breads">Breads & Rice</button>
+                    <button class="filter-btn" data-filter="desserts">Desserts</button>
+                    <button class="filter-btn" data-filter="beverages">Beverages</button>
+                </div>
+
+                <div class="menu-grid" id="menu-grid-container">
+                    <!-- JS will populate this with 30+ items -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Marquee Section -->
+        <section class="marquee-section">
+            <div class="marquee">
+                <div class="marquee-content">
+                    <span>Radhika Restaurant</span> • <span>Pure Veg Experience</span> • <span>Reservations
+                        Required</span> • <span>Culinary Excellence</span> •
+                    <span>Radhika Restaurant</span> • <span>Pure Veg Experience</span> • <span>Reservations
+                        Required</span> • <span>Culinary Excellence</span> •
+                </div>
+            </div>
+        </section>
+
+        <!-- Reservation Section -->
+        <section id="reservations" class="reservations section-padding">
+            <div class="container reservation-container">
+                <div class="reservation-content fade-up">
+                    <h2 class="section-title split-text">Reserve Your <span class="accent-gold">Table</span></h2>
+                    <p class="fade-text">Join us for an exquisite evening. Reservations are highly recommended.</p>
+                    <form id="reservation-form" class="reservation-form">
+                        <div class="input-group fade-up">
+                            <input type="text" name="name" placeholder="Name" required>
+                            <input type="email" name="email" placeholder="Email" required>
+                        </div>
+                        <div class="input-group fade-up">
+                            <input type="date" name="date" required>
+                            <input type="time" name="time" required>
+                            <input type="number" name="guests" placeholder="Guests (e.g. 2)" min="1" required style="flex: 1; background: transparent; border: none; border-bottom: 1px solid rgba(255,255,255,0.2); padding: 1rem 0; color: var(--text-primary); font-family: var(--font-body); font-size: 1rem; outline: none; transition: border-color 0.3s;">
+                        </div>
+                        <button type="submit" class="btn-primary w-100 magnetic" data-strength="20">Confirm
+                            Reservation</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container footer-grid">
+                <div class="footer-brand fade-up">
+                    <h2 class="logo-footer">RADHIKA RESTAURANT</h2>
+                    <p>Defining modern vegetarian luxury dining.</p>
+                </div>
+                <div class="footer-contact fade-up">
+                    <h3>Contact</h3>
+                    <p>Lalpur<br>Jamnagar, Gujarat</p>
+                    <p>reservations@radhikarestaurant.com<br>+91 98765 43210</p>
+                </div>
+                <div class="footer-hours fade-up">
+                    <h3>Hours</h3>
+                    <p>Mon - Thu: 11:00 AM - 11:00 PM<br>Fri - Sun: 11:00 AM - 12:00 AM</p>
+                </div>
+            </div>
+            <div class="footer-bottom fade-up">
+                <p>&copy; 2026 Radhika Restaurant. All Rights Reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="login-modal" id="login-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="close-modal" id="close-modal">&times;</button>
+            <div class="modal-header">
+                <h2>Welcome <span class="accent-gold">Back</span></h2>
+                <p>Sign in to access your reservations.</p>
+            </div>
+            <form class="login-form">
+                <div class="input-group-col">
+                    <input type="email" placeholder="Email Address" required>
+                </div>
+                <div class="input-group-col">
+                    <input type="password" placeholder="Password" required>
+                </div>
+                <div class="form-options">
+                    <label><input type="checkbox"> Remember me</label>
+                    <a href="#" class="accent-gold">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn-primary w-100 magnetic" data-strength="10">Sign In</button>
+                <p class="signup-link">New here? <a href="#" class="accent-gold">Create an account</a></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Check Status Modal -->
+    <div class="login-modal" id="status-modal">
+        <div class="modal-overlay" id="status-overlay"></div>
+        <div class="modal-content">
+            <button class="close-modal" id="close-status-modal">&times;</button>
+            <div class="modal-header">
+                <h2>Booking <span class="accent-gold">Status</span></h2>
+                <p>Enter your Booking ID to check your reservation status.</p>
+            </div>
+            <form class="login-form" id="status-form">
+                <div class="input-group-col">
+                    <input type="text" id="booking-id-input" placeholder="Booking ID (e.g. RES-1234)" required style="text-transform: uppercase;">
+                </div>
+                <button type="submit" class="btn-primary w-100 magnetic" data-strength="10">Check Status</button>
+            </form>
+            
+            <div id="status-result" style="display: none; margin-top: 2rem; text-align: left; background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 8px;">
+                <h3 style="color: var(--accent-gold); margin-bottom: 1rem; font-family: var(--font-heading);">Reservation Details</h3>
+                <p><strong>Name:</strong> <span id="res-name"></span></p>
+                <p><strong>Date & Time:</strong> <span id="res-datetime"></span></p>
+                <p><strong>Guests:</strong> <span id="res-guests"></span></p>
+                <p style="margin-top: 1rem; font-size: 1.2rem;"><strong>Status:</strong> <span id="res-status" style="padding: 0.2rem 0.8rem; border-radius: 4px; font-weight: bold;"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Notification Modal -->
+    <div class="notif-overlay" id="notif-overlay">
+        <div class="notif-box" id="notif-box">
+            <div class="notif-confetti" id="notif-confetti"></div>
+            <div class="notif-icon-wrap">
+                <div class="notif-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 6L9 17l-5-5"/>
+                    </svg>
+                </div>
+                <div class="notif-icon-ring"></div>
+            </div>
+            <h2 class="notif-title">Reservation <span>Confirmed!</span></h2>
+            <p class="notif-sub">Your table has been successfully reserved.</p>
+            <div class="notif-details" id="notif-details">
+                <div class="notif-row">
+                    <span class="notif-label">Booking ID</span>
+                    <span class="notif-value" id="notif-booking-id">—</span>
+                </div>
+                <div class="notif-row">
+                    <span class="notif-label">Name</span>
+                    <span class="notif-value" id="notif-name">—</span>
+                </div>
+                <div class="notif-row">
+                    <span class="notif-label">Date &amp; Time</span>
+                    <span class="notif-value" id="notif-datetime">—</span>
+                </div>
+                <div class="notif-row">
+                    <span class="notif-label">Guests</span>
+                    <span class="notif-value" id="notif-guests">—</span>
+                </div>
+            </div>
+            <p class="notif-hint">Save your Booking ID to check your reservation status anytime.</p>
+            <button class="btn-primary notif-close" id="notif-close"><span>Done</span></button>
+        </div>
+    </div>
+
+    <!-- Error Notification -->
+    <div class="notif-toast" id="notif-toast">
+        <div class="notif-toast-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <span id="notif-toast-msg">Something went wrong.</span>
+    </div>
+
+    <!-- Scripts: Lenis (Smooth Scroll), GSAP, ScrollTrigger, SplitType -->
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.34/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/split-type"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Login | Radhika Restaurant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { display: flex; justify-content: center; align-items: center; height: 100vh; background: var(--bg-color); }
+        .login-box { background: rgba(15,15,15,0.9); padding: 4rem 3rem; border-radius: 16px; border: 1px solid rgba(255,255,255,0.05); width: 100%; max-width: 450px; box-shadow: 0 30px 60px rgba(0,0,0,0.7), 0 0 30px rgba(207, 170, 96, 0.1); text-align: center; }
+        .login-box h2 { font-family: var(--font-heading); color: var(--accent-gold); margin-bottom: 0.5rem; font-size: 2.5rem; }
+        .login-box p { color: var(--text-secondary); margin-bottom: 2.5rem; }
+        .input-group { margin-bottom: 1.5rem; text-align: left; }
+        .input-group input { width: 100%; padding: 1rem 0; background: transparent; border: none; border-bottom: 1px solid rgba(255, 255, 255, 0.2); color: white; outline: none; font-family: var(--font-body); font-size: 1rem; transition: border-color 0.3s; }
+        .input-group input:focus { border-color: var(--accent-gold); }
+        .btn-primary { width: 100%; padding: 1.2rem; background: var(--accent-gold); border: none; color: var(--bg-color); font-weight: 600; text-transform: uppercase; letter-spacing: 2px; cursor: pointer; border-radius: 0; font-family: var(--font-body); transition: transform 0.3s, box-shadow 0.3s; margin-top: 1rem; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(207,170,96,0.3); }
+        .error-msg { color: #e74c3c; font-size: 0.9rem; margin-bottom: 1rem; display: none; background: rgba(231, 76, 60, 0.1); padding: 0.8rem; border-radius: 8px; border: 1px solid rgba(231, 76, 60, 0.3); }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h2>RADHIKA.</h2>
+        <p>Admin Portal Access</p>
+        <div class="error-msg" id="error-msg">Invalid email or password.</div>
+        <form id="admin-login-form">
+            <div class="input-group">
+                <input type="email" id="email" placeholder="Email (admin@radhika.com)" required>
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Password (admin123)" required>
+            </div>
+            <button type="submit" class="btn-primary">Sign In</button>
+        </form>
+    </div>
+    <script>
+        // Check if already logged in
+        if (localStorage.getItem('adminToken') === 'secret-admin-token-12345') {
+            window.location.href = '/admin';
+        }
+
+        document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const btn = document.querySelector('.btn-primary');
+            const originalText = btn.textContent;
+            
+            btn.textContent = 'Verifying...';
+            
+            try {
+                const res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await res.json();
+                
+                if (data.success) {
+                    localStorage.setItem('adminToken', data.token);
+                    window.location.href = '/admin';
+                } else {
+                    document.getElementById('error-msg').style.display = 'block';
+                    btn.textContent = originalText;
+                }
+            } catch (err) {
+                alert('Connection error. Server might be down.');
+                btn.textContent = originalText;
+            }
+        });
+    </script>
+</body>
+</html>
